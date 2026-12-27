@@ -1,0 +1,149 @@
+openapi: 3.1.0
+info:
+  title: ShasthoLink (স্বাস্থ্যলিংক) API
+  version: 1.0.0
+  description: Unified REST API for the ShasthoLink Bangladesh Digital Healthcare Ecosystem.
+servers:
+  - url: http://localhost:4000
+    description: Local development server
+paths:
+  /api/health:
+    get:
+      summary: Health check and runtime mode
+      responses:
+        "200":
+          description: Service healthy
+  /api/v1/auth/register:
+    post:
+      summary: Register Patient, Doctor, Hospital, Diagnostic, Pharmacy, or Seller
+      responses:
+        "201":
+          description: Account created (providers start in PENDING verification)
+  /api/v1/auth/login:
+    post:
+      summary: Authenticate with phone/email + password (+ optional Admin 2FA TOTP)
+      responses:
+        "200":
+          description: Session token returned & HttpOnly cookie set
+  /api/v1/auth/otp/request:
+    post:
+      summary: Request OTP (SMS adapter or dev preview)
+      responses:
+        "200":
+          description: OTP generated
+  /api/v1/auth/otp/verify:
+    post:
+      summary: Verify 6-digit OTP
+      responses:
+        "200":
+          description: Phone verified
+  /api/v1/auth/admin/2fa/setup:
+    post:
+      summary: Setup RFC-6238 TOTP 2FA secret for admin roles
+      responses:
+        "200":
+          description: Secret & otpauth URI
+  /api/v1/doctors:
+    get:
+      summary: Search doctors by specialty, disease mapping, BD location, max fee, verification
+      responses:
+        "200":
+          description: Doctors list with per-chamber fees
+  /api/v1/doctors/{id}/slots:
+    get:
+      summary: Real-time slot availability for doctor chamber & date
+      responses:
+        "200":
+          description: Slot list (AVAILABLE / LOCKED / BOOKED)
+  /api/v1/appointments/hold:
+    post:
+      summary: Temporarily lock an appointment slot for 10 minutes
+      responses:
+        "200":
+          description: Hold created
+  /api/v1/appointments:
+    post:
+      summary: Atomic booking preventing duplicate serials
+      responses:
+        "201":
+          description: Booking confirmed or PENDING_PAYMENT
+  /api/v1/appointments/{id}/slip.pdf:
+    get:
+      summary: Download branded PDF booking slip with opaque QR reference token
+      responses:
+        "200":
+          description: application/pdf
+  /api/v1/treatment-prices:
+    get:
+      summary: Compare fixed packages vs estimated ranges across hospitals
+      responses:
+        "200":
+          description: Procedure cost list + variance disclaimer
+  /api/v1/treatment-prices/{id}/history:
+    get:
+      summary: Immutable price history log for a hospital procedure
+      responses:
+        "200":
+          description: History entries
+  /api/v1/diagnostics/tests:
+    get:
+      summary: Compare diagnostic test prices across centers
+      responses:
+        "200":
+          description: Test price comparison list
+  /api/v1/products:
+    get:
+      summary: Search medicines or medical equipment
+      responses:
+        "200":
+          description: Product listings
+  /api/v1/orders/checkout:
+    post:
+      summary: Checkout cart with automatic seller-wise order splitting & stock decrement
+      responses:
+        "201":
+          description: Order & sub-orders created
+  /api/v1/orders/{id}/invoice.pdf:
+    get:
+      summary: Download order invoice PDF
+      responses:
+        "200":
+          description: application/pdf
+  /api/v1/prescriptions/{id}/pdf:
+    get:
+      summary: Download digital prescription PDF
+      responses:
+        "200":
+          description: application/pdf
+  /api/v1/payments/callback/{gateway}:
+    post:
+      summary: Signed server-side payment gateway webhook (requires PAYMENT_WEBHOOK_SECRET)
+      responses:
+        "200":
+          description: Signature verified
+        "503":
+          description: Webhook secret not configured
+  /api/v1/emergency:
+    get:
+      summary: Emergency hospitals, helplines, ambulances, and blood banks
+      responses:
+        "200":
+          description: Emergency services with explicit verification badges
+  /api/v1/blood-donors:
+    get:
+      summary: Privacy-protected blood donor directory (phone hidden unless consented)
+      responses:
+        "200":
+          description: Blood donors list
+  /api/v1/admin/verifications:
+    get:
+      summary: Pending/all verification items across providers, prices, and donors
+      responses:
+        "200":
+          description: Verification queues
+  /api/v1/admin/verifications/{type}/{id}/decision:
+    post:
+      summary: Approve, reject, or suspend entity verification
+      responses:
+        "200":
+          description: Updated status + audit log recorded

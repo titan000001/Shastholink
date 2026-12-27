@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Builds & Bundles
+dist/
+apps/api/dist/
+apps/web/dist/
+apps/worker/dist/
+build/
+
+# Environment & Secrets (never commit real keys!)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local SQLite databases & Wrangler state
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+apps/api/data/
+.wrangler/
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE & Flutter build artifacts
+.vscode/
+.idea/
+apps/mobile/.dart_tool/
+apps/mobile/build/

@@ -1,0 +1,9 @@
+{
+  "name": "@shastholink/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --target=es2022 --platform=neutral --outfile=dist/worker.js"
+  }
+}

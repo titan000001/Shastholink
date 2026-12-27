@@ -1,0 +1,20 @@
+{
+  "name": "shastholink-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShasthoLink (স্বাস্থ্যলিংক) — Complete Digital Healthcare Ecosystem of Bangladesh",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm --workspace=apps/api run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=apps/api run build && npm --workspace=apps/web run build",
+    "build:worker": "npx esbuild apps/worker/src/index.ts --bundle --format=esm --target=es2022 --platform=neutral --outfile=apps/worker/dist/worker.js",
+    "deploy:cf": "powershell -ExecutionPolicy Bypass -File scripts/deploy-cloudflare.ps1",
+    "seed": "npm --workspace=apps/api run seed",
+    "test:api": "npm --workspace=apps/api run test"
+  }
+}
